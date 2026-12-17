@@ -1,0 +1,53 @@
+{
+  "model": "cnn",
+  "parameters": 20490,
+  "expected_parameters": 20490,
+  "torchinfo_parameters": 20490,
+  "manual_dense_macs": 1031744,
+  "manual_dense_flops": 2063488,
+  "raw_thop_macs": 1031744,
+  "raw_thop_flops_2x": 2063488,
+  "raw_thop_parameters": 20490,
+  "extended_thop_macs": 1031744,
+  "extended_thop_flops_2x": 2063488,
+  "extended_thop_parameters": 20490,
+  "dense_thop_macs": 1031744,
+  "dense_thop_flops": 2063488,
+  "dense_thop_parameters": 20490,
+  "manual_terms": [
+    {
+      "layer": "Conv2d 1 -> 16, output 28x28",
+      "formula": "2 * 3 * 3 * 1 * 16 * 28 * 28",
+      "flops": 225792,
+      "macs": 112896
+    },
+    {
+      "layer": "Conv2d 16 -> 32, output 14x14",
+      "formula": "2 * 3 * 3 * 16 * 32 * 14 * 14",
+      "flops": 1806336,
+      "macs": 903168
+    },
+    {
+      "layer": "Linear 1568 -> 10",
+      "formula": "2 * 1568 * 10",
+      "flops": 31360,
+      "macs": 15680
+    }
+  ],
+  "representative_layers": [
+    {
+      "layer": "Conv2d 1 -> 16, output 28x28",
+      "formula": "2 * 3 * 3 * 1 * 16 * 28 * 28",
+      "flops": 225792,
+      "macs": 112896
+    }
+  ],
+  "notes": [
+    "All arithmetic costs are per one 1x28x28 image; batch=1.",
+    "Dense convention: one multiply-accumulate (MAC) = 2 FLOPs.",
+    "Manual/dense THOP exclude bias additions, ReLU/GELU, softmax, LayerNorm, pooling, residual additions, mean pooling and memory movement.",
+    "Stock THOP reports its own raw operation units: linear/conv MACs plus some normalization scalar operations. Twice that raw number is a comparison convention, not a literal count of every floating-point operation.",
+    "The MHA custom hook counts Q/K/V and output projections, QK^T and AV; it excludes softmax, scaling, masking and dropout.",
+    "MHA fastpath was disabled for cost analysis to make module hooks observable; restored on return. Latency should use normal inference fastpaths."
+  ]
+}

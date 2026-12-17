@@ -1,0 +1,7 @@
+{
+  "name": "cnn",
+  "checkpoint": "results/models/cnn_best.pt",
+  "validation_accuracy": 0.8972,
+  "epoch": 5,
+  "selected_using": "validation only"
+}

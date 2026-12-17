@@ -1,0 +1,61 @@
+Lab 3: running train.py with config.yaml
+START mlp: 235,146 params
+mlp epoch 1/5: train=0.8227, val=0.8468, time=1.5s
+mlp epoch 2/5: train=0.8704, val=0.8606, time=1.5s
+mlp epoch 3/5: train=0.8825, val=0.8722, time=1.6s
+mlp epoch 4/5: train=0.8920, val=0.8792, time=1.6s
+mlp epoch 5/5: train=0.9005, val=0.8818, time=1.6s
+DONE mlp: test=0.8772, latency b1=0.0165ms, b128=0.0634ms
+START cnn: 20,490 params
+cnn epoch 1/5: train=0.8131, val=0.8472, time=6.7s
+cnn epoch 2/5: train=0.8754, val=0.8710, time=7.2s
+cnn epoch 3/5: train=0.8904, val=0.8870, time=7.0s
+cnn epoch 4/5: train=0.9002, val=0.8848, time=7.3s
+cnn epoch 5/5: train=0.9055, val=0.8972, time=7.1s
+DONE cnn: test=0.8920, latency b1=0.0518ms, b128=3.2585ms
+START attention: 70,794 params
+attention epoch 1/5: train=0.7199, val=0.7976, time=8.0s
+attention epoch 2/5: train=0.8074, val=0.8094, time=8.3s
+attention epoch 3/5: train=0.8283, val=0.8318, time=8.1s
+attention epoch 4/5: train=0.8404, val=0.8394, time=8.2s
+attention epoch 5/5: train=0.8482, val=0.8420, time=8.3s
+DONE attention: test=0.8370, latency b1=0.1726ms, b128=3.3947ms
+Lab 3: running analyze.py with config.yaml
+Matplotlib is building the font cache; this may take a moment.
+[
+  {
+    "model": "MLP",
+    "parameters": 235146,
+    "manual_dense_flops": 469504,
+    "test_accuracy_pct": 87.72,
+    "validation_accuracy_pct": 88.18,
+    "batch1_median_ms": 0.016541,
+    "batch128_median_ms": 0.063375,
+    "batch128_ms_per_image": 0.0004951171875,
+    "checkpoint_bytes": 944196
+  },
+  {
+    "model": "CNN",
+    "parameters": 20490,
+    "manual_dense_flops": 2063488,
+    "test_accuracy_pct": 89.2,
+    "validation_accuracy_pct": 89.72,
+    "batch1_median_ms": 0.051792,
+    "batch128_median_ms": 3.2585005000000002,
+    "batch128_ms_per_image": 0.025457035156250002,
+    "checkpoint_bytes": 85636
+  },
+  {
+    "model": "Attention",
+    "parameters": 70794,
+    "manual_dense_flops": 2329856,
+    "test_accuracy_pct": 83.7,
+    "validation_accuracy_pct": 84.2,
+    "batch1_median_ms": 0.1725625,
+    "batch128_median_ms": 3.3947085,
+    "batch128_ms_per_image": 0.02652116015625,
+    "checkpoint_bytes": 294338
+  }
+]
+Evidence: /Users/denys/Documents/Codex/2026-12-16/new-chat/outputs/lab03_architectures/results
+Report: /Users/denys/Documents/Codex/2026-12-16/new-chat/outputs/lab03_architectures/report.md

@@ -1,0 +1,53 @@
+{
+  "model": "mlp",
+  "parameters": 235146,
+  "expected_parameters": 235146,
+  "torchinfo_parameters": 235146,
+  "manual_dense_macs": 234752,
+  "manual_dense_flops": 469504,
+  "raw_thop_macs": 234752,
+  "raw_thop_flops_2x": 469504,
+  "raw_thop_parameters": 235146,
+  "extended_thop_macs": 234752,
+  "extended_thop_flops_2x": 469504,
+  "extended_thop_parameters": 235146,
+  "dense_thop_macs": 234752,
+  "dense_thop_flops": 469504,
+  "dense_thop_parameters": 235146,
+  "manual_terms": [
+    {
+      "layer": "Linear 784 -> 256",
+      "formula": "2 * 784 * 256",
+      "flops": 401408,
+      "macs": 200704
+    },
+    {
+      "layer": "Linear 256 -> 128",
+      "formula": "2 * 256 * 128",
+      "flops": 65536,
+      "macs": 32768
+    },
+    {
+      "layer": "Linear 128 -> 10",
+      "formula": "2 * 128 * 10",
+      "flops": 2560,
+      "macs": 1280
+    }
+  ],
+  "representative_layers": [
+    {
+      "layer": "Linear 784 -> 256",
+      "formula": "2 * 784 * 256",
+      "flops": 401408,
+      "macs": 200704
+    }
+  ],
+  "notes": [
+    "All arithmetic costs are per one 1x28x28 image; batch=1.",
+    "Dense convention: one multiply-accumulate (MAC) = 2 FLOPs.",
+    "Manual/dense THOP exclude bias additions, ReLU/GELU, softmax, LayerNorm, pooling, residual additions, mean pooling and memory movement.",
+    "Stock THOP reports its own raw operation units: linear/conv MACs plus some normalization scalar operations. Twice that raw number is a comparison convention, not a literal count of every floating-point operation.",
+    "The MHA custom hook counts Q/K/V and output projections, QK^T and AV; it excludes softmax, scaling, masking and dropout.",
+    "MHA fastpath was disabled for cost analysis to make module hooks observable; restored on return. Latency should use normal inference fastpaths."
+  ]
+}

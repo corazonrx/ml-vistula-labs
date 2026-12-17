@@ -1,0 +1,38 @@
+{
+  "checks_passed": true,
+  "models": {
+    "mlp": {
+      "safe_checkpoint_load": true,
+      "exact_test_correct": 8772,
+      "test_samples": 10000,
+      "epochs": 5,
+      "latency_sample_counts": [
+        100,
+        20
+      ]
+    },
+    "cnn": {
+      "safe_checkpoint_load": true,
+      "exact_test_correct": 8920,
+      "test_samples": 10000,
+      "epochs": 5,
+      "latency_sample_counts": [
+        100,
+        20
+      ]
+    },
+    "attention": {
+      "safe_checkpoint_load": true,
+      "exact_test_correct": 8370,
+      "test_samples": 10000,
+      "epochs": 5,
+      "latency_sample_counts": [
+        100,
+        20
+      ]
+    }
+  },
+  "split_sha256": "7cd1a1e010482b25004c00bf2e3caae398061dfa812ba311e56e8b6b9b4cdc7a",
+  "train_validation_disjoint": true,
+  "best_model_selected_by_validation_only": true
+}

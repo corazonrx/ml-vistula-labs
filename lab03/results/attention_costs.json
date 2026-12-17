@@ -1,0 +1,152 @@
+{
+  "model": "attention",
+  "parameters": 70794,
+  "expected_parameters": 70794,
+  "torchinfo_parameters": 70794,
+  "manual_dense_macs": 1164928,
+  "manual_dense_flops": 2329856,
+  "raw_thop_macs": 591488,
+  "raw_thop_flops_2x": 1182976,
+  "raw_thop_parameters": 37514,
+  "extended_thop_macs": 1181312,
+  "extended_thop_flops_2x": 2362624,
+  "extended_thop_parameters": 70794,
+  "dense_thop_macs": 1164928,
+  "dense_thop_flops": 2329856,
+  "dense_thop_parameters": 70794,
+  "manual_terms": [
+    {
+      "layer": "Patch projection 49 -> 64",
+      "formula": "2 * 16 * 49 * 64",
+      "flops": 100352,
+      "macs": 50176
+    },
+    {
+      "layer": "Encoder 1: QKV projections",
+      "formula": "2 * 16 * 64 * 3 * 64",
+      "flops": 393216,
+      "macs": 196608
+    },
+    {
+      "layer": "Encoder 1: Attention scores QK^T",
+      "formula": "2 * 16 * 16 * 64",
+      "flops": 32768,
+      "macs": 16384
+    },
+    {
+      "layer": "Encoder 1: Attention weighted values AV",
+      "formula": "2 * 16 * 16 * 64",
+      "flops": 32768,
+      "macs": 16384
+    },
+    {
+      "layer": "Encoder 1: Attention output projection",
+      "formula": "2 * 16 * 64 * 64",
+      "flops": 131072,
+      "macs": 65536
+    },
+    {
+      "layer": "Encoder 1: Feedforward 64 -> 128",
+      "formula": "2 * 16 * 64 * 128",
+      "flops": 262144,
+      "macs": 131072
+    },
+    {
+      "layer": "Encoder 1: Feedforward 128 -> 64",
+      "formula": "2 * 16 * 128 * 64",
+      "flops": 262144,
+      "macs": 131072
+    },
+    {
+      "layer": "Encoder 2: QKV projections",
+      "formula": "2 * 16 * 64 * 3 * 64",
+      "flops": 393216,
+      "macs": 196608
+    },
+    {
+      "layer": "Encoder 2: Attention scores QK^T",
+      "formula": "2 * 16 * 16 * 64",
+      "flops": 32768,
+      "macs": 16384
+    },
+    {
+      "layer": "Encoder 2: Attention weighted values AV",
+      "formula": "2 * 16 * 16 * 64",
+      "flops": 32768,
+      "macs": 16384
+    },
+    {
+      "layer": "Encoder 2: Attention output projection",
+      "formula": "2 * 16 * 64 * 64",
+      "flops": 131072,
+      "macs": 65536
+    },
+    {
+      "layer": "Encoder 2: Feedforward 64 -> 128",
+      "formula": "2 * 16 * 64 * 128",
+      "flops": 262144,
+      "macs": 131072
+    },
+    {
+      "layer": "Encoder 2: Feedforward 128 -> 64",
+      "formula": "2 * 16 * 128 * 64",
+      "flops": 262144,
+      "macs": 131072
+    },
+    {
+      "layer": "Classification head 64 -> 10",
+      "formula": "2 * 64 * 10",
+      "flops": 1280,
+      "macs": 640
+    }
+  ],
+  "representative_layers": [
+    {
+      "layer": "QKV projections",
+      "formula": "2 * 16 * 64 * 3 * 64",
+      "flops": 393216,
+      "macs": 196608
+    },
+    {
+      "layer": "Attention scores QK^T",
+      "formula": "2 * 16 * 16 * 64",
+      "flops": 32768,
+      "macs": 16384
+    },
+    {
+      "layer": "Attention weighted values AV",
+      "formula": "2 * 16 * 16 * 64",
+      "flops": 32768,
+      "macs": 16384
+    },
+    {
+      "layer": "Attention output projection",
+      "formula": "2 * 16 * 64 * 64",
+      "flops": 131072,
+      "macs": 65536
+    },
+    {
+      "layer": "Feedforward 64 -> 128",
+      "formula": "2 * 16 * 64 * 128",
+      "flops": 262144,
+      "macs": 131072
+    },
+    {
+      "layer": "Feedforward 128 -> 64",
+      "formula": "2 * 16 * 128 * 64",
+      "flops": 262144,
+      "macs": 131072
+    }
+  ],
+  "notes": [
+    "All arithmetic costs are per one 1x28x28 image; batch=1.",
+    "Dense convention: one multiply-accumulate (MAC) = 2 FLOPs.",
+    "Manual/dense THOP exclude bias additions, ReLU/GELU, softmax, LayerNorm, pooling, residual additions, mean pooling and memory movement.",
+    "Stock THOP reports its own raw operation units: linear/conv MACs plus some normalization scalar operations. Twice that raw number is a comparison convention, not a literal count of every floating-point operation.",
+    "The MHA custom hook counts Q/K/V and output projections, QK^T and AV; it excludes softmax, scaling, masking and dropout.",
+    "MHA fastpath was disabled for cost analysis to make module hooks observable; restored on return. Latency should use normal inference fastpaths.",
+    "Stock THOP has no nn.MultiheadAttention rule; functional attention projections/products are absent from its count and some parameter totals are undercounted.",
+    "Extended THOP retains four LayerNorm default counts; dense THOP zeroes LayerNorm to match the manual dense-only formula exactly.",
+    "No positional encoding was added, following the stated architecture literally. Mean pooling therefore makes the network invariant to permutations of the 16 image patches."
+  ]
+}

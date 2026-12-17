@@ -1,0 +1,28 @@
+seed: 42
+data:
+  name: FashionMNIST
+  train_samples: 55000
+  validation_samples: 5000
+  test_samples: 10000
+  mean: [0.2860]
+  std: [0.3530]
+models: [mlp, cnn, attention]
+training:
+  epochs: 5
+  batch_size: 128
+  optimizer: Adam
+  learning_rate: 0.001
+  num_workers: 0
+execution:
+  device: cpu
+  threads: 4
+  interop_threads: 1
+  dtype: float32
+  deterministic_algorithms: true
+benchmark:
+  batch_sizes: [1, 128]
+  runs: [100, 20]
+  warmup: [25, 10]
+paths:
+  data: data
+  results: results
